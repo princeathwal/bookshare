@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Add Book{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded shadow">
+    <h2 class="text-2xl font-bold mb-6">List a Book</h2>
+    <form method="POST" action="{% url 'addBook' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-4">
+            <label class="block text-sm mb-1">Title</label>
+            <input type="text" name="title" required class="w-full border rounded px-3 py-2">
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm mb-1">Author</label>
+            <input type="text" name="author" required class="w-full border rounded px-3 py-2">
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm mb-1">Price</label>
+            <input type="number" name="price" required class="w-full border rounded px-3 py-2">
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-sm mb-1">Edition</label>
+            <input type="number" name="edition" required class="w-full border rounded px-3 py-2">
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm mb-1">Book Image</label>
+            <input type="file" name="image" accept="image/*" class="w-full border rounded px-3 py-2">
+        </div>
+
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded">Add Book</button>
+    </form>
+</div>
+{% endblock %}

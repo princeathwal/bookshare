@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-2xl hover:shadow">
+    <h2 class="text-2xl font-bold mb-6">Create an account</h2>
+    <form method="POST" action="{% url 'customerRegistration' %}">
+        {% csrf_token %}
+        <div class="mb-4 ">
+            <label class="block text-sm mb-1 ">Name</label>
+            <input type="text" name="name" required class="w-full border  px-3 py-2 rounded-2xl hover:shadow-2xl">
+        </div>
+        <div class="mb-4">
+            <label class="block text-sm mb-1">Username</label>
+            <input type="text" name="username" required class="w-full border rounded-2xl px-3 py-2 hover:shadow-2xl">
+        </div>
+        <div class="mb-4">
+            <label class="block text-sm mb-1">Email</label>
+            <input type="email" name="email" required class="w-full border rounded-2xl px-3 py-2 hover:shadow-2xl">
+        </div>
+        <div class="mb-4">
+            <label class="block text-sm mb-1">Phone</label>
+            <input type="text" name="phone" required class="w-full border rounded-2xl px-3 py-2 hover:shadow-2xl">
+        </div>
+        <div class="mb-6">
+            <label class="block text-sm mb-1">Password</label>
+            <input type="password" name="password" required class="w-full border rounded-2xl px-3 py-2 hover:shadow-2xl">
+        </div>
+        <button type="submit" class="w-full bg-black text-white py-2 rounded transition duration-200 hover:scale-110">Register</button>
+    </form>
+    <p class="mt-4 text-sm">Already have an account? <a href="{% url 'loginView' %}" class="text-indigo-600">Login</a></p>
+</div>
+{% endblock %}

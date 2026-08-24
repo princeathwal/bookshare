@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@theme {
+  --color-new: #F1FCFD;
+  --color-new2: #F8FAFC;
+  --color-brand-500: #4f6df5;
+  --color-brand-600: #3d56e0;
+  --color-brand-700: #2f42c2;
+  --font-new: "Notable", sans-serif;
+    --font-weight: 400;
+    --font-family: "Manufacturing Consent", system-ui;
+    
+  }
+@source "../../../**/*.{html,py,js}";
